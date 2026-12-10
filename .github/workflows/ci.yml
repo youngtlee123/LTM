@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  merge_group: # cần cho Merge queue (nếu bật)
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Tên job này là "status check" cần chọn trong Branch protection / Ruleset
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Repo hiện chưa có code. Khi chọn được ngôn ngữ, thay bước dưới bằng
+      # bước cài đặt + build + test thật. Ví dụ:
+      #
+      # Java (Maven):
+      #   - uses: actions/setup-java@v4
+      #     with: { distribution: temurin, java-version: '21', cache: maven }
+      #   - run: mvn -B verify
+      #
+      # Node.js:
+      #   - uses: actions/setup-node@v4
+      #     with: { node-version: 22, cache: npm }
+      #   - run: npm ci && npm test
+      #
+      # Python:
+      #   - uses: actions/setup-python@v5
+      #     with: { python-version: '3.12' }
+      #   - run: pip install -r requirements.txt && pytest
+      - name: Placeholder check
+        run: |
+          echo "Chưa có code để build/test. Workflow này sẽ luôn pass cho đến khi thêm bước thật."
+          test -f README.md
