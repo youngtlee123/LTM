@@ -1,0 +1,10 @@
+# Tự động mở PR cập nhật phiên bản các action trong CI mỗi tháng.
+# Khi chọn ngôn ngữ, thêm ecosystem tương ứng (maven, pip, npm...).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels:
+      - dependencies

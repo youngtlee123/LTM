@@ -1,0 +1,40 @@
+# Biến môi trường / bí mật
+.env
+*.env.local
+
+# IDE, hệ điều hành
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+.DS_Store
+Thumbs.db
+
+# Java
+target/
+out/
+*.class
+*.jar
+build/
+.gradle/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node.js
+node_modules/
+dist/
+
+# C / C++ / C#
+*.o
+*.exe
+bin/
+obj/
+
+# Log
+*.log
+logs/
